@@ -1,6 +1,7 @@
 import type { Context, Config } from "@netlify/functions";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
+import { limitSubscriptionToInstallments } from "../lib/installments.mts";
 
 const stripe = new Stripe(Netlify.env.get("STRIPE_SECRET_KEY") || "", {
   apiVersion: "2024-12-18.acacia",
@@ -17,21 +18,6 @@ const supabaseAdmin = createClient(
 const SITE_URL =
   Netlify.env.get("SITE_URL") || "https://kpe-formation-site.netlify.app";
 
-// Ajoute N mois à un timestamp Unix (secondes) en bornant au dernier jour
-// du mois cible, comme le fait Stripe (31 janv + 1 mois = 28/29 févr).
-function addMonthsClamped(unixSeconds: number, months: number): number {
-  const d = new Date(unixSeconds * 1000);
-  const day = d.getUTCDate();
-  const target = new Date(Date.UTC(
-    d.getUTCFullYear(), d.getUTCMonth() + months, 1,
-    d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()
-  ));
-  const lastDay = new Date(Date.UTC(
-    target.getUTCFullYear(), target.getUTCMonth() + 1, 0
-  )).getUTCDate();
-  target.setUTCDate(Math.min(day, lastDay));
-  return Math.floor(target.getTime() / 1000);
-}
 
 export default async (req: Request, context: Context) => {
   if (req.method !== "POST") {
@@ -68,35 +54,24 @@ export default async (req: Request, context: Context) => {
         return new Response("No email", { status: 400 });
       }
 
-      // Paiement en plusieurs fois : programmer l'arrêt de l'abonnement
-      // juste avant l'échéance N+1, pour que Stripe ne prélève que N fois.
+      // Paiement en plusieurs fois : borner l'abonnement par un échéancier
+      // Stripe (N échéances puis annulation automatique).
       if (session.mode === "subscription" && session.subscription) {
+        const subId =
+          typeof session.subscription === "string"
+            ? session.subscription
+            : session.subscription.id;
         try {
-          const subId =
-            typeof session.subscription === "string"
-              ? session.subscription
-              : session.subscription.id;
-          const sub = await stripe.subscriptions.retrieve(subId);
-          const nbPayments = parseInt(
-            sub.metadata?.cancel_after_payments || "3",
-            10
+          const { scheduleId, endsAt } = await limitSubscriptionToInstallments(
+            stripe,
+            subId
           );
-          const cancelAt = addMonthsClamped(
-            sub.billing_cycle_anchor,
-            nbPayments
-          ) - 3600; // 1h avant l'échéance suivante
-          await stripe.subscriptions.update(subId, {
-            cancel_at: cancelAt,
-            proration_behavior: "none",
-          });
           console.log(
-            `[installments] ${subId} : arrêt programmé après ${nbPayments} paiements (${new Date(cancelAt * 1000).toISOString()})`
+            `[installments] ${subId} borné par ${scheduleId}, fin le ${new Date(endsAt * 1000).toISOString()}`
           );
         } catch (err) {
-          console.error(
-            "[installments] ECHEC programmation arrêt abonnement, à corriger à la main dans Stripe :",
-            err
-          );
+          // Le contrôle quotidien (installments-guard) rattrapera cet abonnement.
+          console.error(`[installments] ECHEC échéancier pour ${subId} :`, err);
         }
       }
 
