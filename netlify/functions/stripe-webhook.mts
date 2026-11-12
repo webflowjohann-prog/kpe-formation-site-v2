@@ -17,6 +17,22 @@ const supabaseAdmin = createClient(
 const SITE_URL =
   Netlify.env.get("SITE_URL") || "https://kpe-formation-site.netlify.app";
 
+// Ajoute N mois à un timestamp Unix (secondes) en bornant au dernier jour
+// du mois cible, comme le fait Stripe (31 janv + 1 mois = 28/29 févr).
+function addMonthsClamped(unixSeconds: number, months: number): number {
+  const d = new Date(unixSeconds * 1000);
+  const day = d.getUTCDate();
+  const target = new Date(Date.UTC(
+    d.getUTCFullYear(), d.getUTCMonth() + months, 1,
+    d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()
+  ));
+  const lastDay = new Date(Date.UTC(
+    target.getUTCFullYear(), target.getUTCMonth() + 1, 0
+  )).getUTCDate();
+  target.setUTCDate(Math.min(day, lastDay));
+  return Math.floor(target.getTime() / 1000);
+}
+
 export default async (req: Request, context: Context) => {
   if (req.method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
@@ -50,6 +66,38 @@ export default async (req: Request, context: Context) => {
       if (!customerEmail) {
         console.error("No customer email found");
         return new Response("No email", { status: 400 });
+      }
+
+      // Paiement en plusieurs fois : programmer l'arrêt de l'abonnement
+      // juste avant l'échéance N+1, pour que Stripe ne prélève que N fois.
+      if (session.mode === "subscription" && session.subscription) {
+        try {
+          const subId =
+            typeof session.subscription === "string"
+              ? session.subscription
+              : session.subscription.id;
+          const sub = await stripe.subscriptions.retrieve(subId);
+          const nbPayments = parseInt(
+            sub.metadata?.cancel_after_payments || "3",
+            10
+          );
+          const cancelAt = addMonthsClamped(
+            sub.billing_cycle_anchor,
+            nbPayments
+          ) - 3600; // 1h avant l'échéance suivante
+          await stripe.subscriptions.update(subId, {
+            cancel_at: cancelAt,
+            proration_behavior: "none",
+          });
+          console.log(
+            `[installments] ${subId} : arrêt programmé après ${nbPayments} paiements (${new Date(cancelAt * 1000).toISOString()})`
+          );
+        } catch (err) {
+          console.error(
+            "[installments] ECHEC programmation arrêt abonnement, à corriger à la main dans Stripe :",
+            err
+          );
+        }
       }
 
       console.log(
