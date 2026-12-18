@@ -83,6 +83,39 @@ const courseSchema = {
         "priceCurrency": "EUR",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "Formation KPE en présentiel — 8 week-ends à Avignon",
+      "courseMode": "onsite",
+      "instructor": {
+        "@type": "Person",
+        "@id": "https://formation-kinesiologie.com/joel-prieur#person",
+        "name": "Joël Prieur",
+        "url": "https://formation-kinesiologie.com/joel-prieur"
+      },
+      "startDate": "2027-09-11",
+      "endDate": "2028-05-14",
+      "location": {
+        "@type": "Place",
+        "name": "Hôtel Ibis Avignon Sud",
+        "telephone": "+33490871100",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "71 chemin de la Cristole",
+          "addressLocality": "Avignon",
+          "postalCode": "84140",
+          "addressRegion": "Vaucluse",
+          "addressCountry": "FR"
+        }
+      },
+      "url": "https://formation-kinesiologie.com/formation-kinesiologie-avignon",
+      "offers": {
+        "@type": "Offer",
+        "price": "3999",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
+      }
     }
   ],
   "aggregateRating": {
@@ -613,7 +646,8 @@ const pageSchemas = [courseSchema, faqSchema];
 
     <!-- Prochaine session — Avignon 2027-2028 -->
     <h3 style="font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--gray-900);margin-top:60px;margin-bottom:8px;">Prochaine session — Avignon 2027/2028</h3>
-    <p style="font-size:14px;color:var(--gray-400);margin-bottom:30px;">📍 Hôtel Ibis Avignon Sud — 71 chemin de la Cristole, 84140 — 04 90 87 11 00</p>
+    <p style="font-size:14px;color:var(--gray-400);margin-bottom:8px;">📍 Hôtel Ibis Avignon Sud — 71 chemin de la Cristole, 84140 — 04 90 87 11 00</p>
+    <p style="font-size:14px;margin-bottom:30px;"><a href="/formation-kinesiologie-avignon" style="color:var(--teal-700);text-decoration:underline;text-underline-offset:3px;">Tout savoir sur la formation en kinésiologie à Avignon →</a></p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
       <div style="background:var(--teal-50);border:1px solid var(--teal-100);border-radius:14px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;">

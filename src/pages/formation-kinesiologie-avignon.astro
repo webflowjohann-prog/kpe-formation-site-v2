@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const dates = [
+  { num: "01", date: "11 & 12 septembre 2027", desc: "Test musculaire, 14 muscles et méridiens associés, roue des méridiens, points d'alarme, métaphore des méridiens." },
+  { num: "02", date: "9 & 10 octobre 2027", desc: "Modes digitaux, 4 phases de test, procédure refoulement-accident, corrections émotionnelles, cadres de temps." },
+  { num: "03", date: "20 & 21 novembre 2027", desc: "Références primaires, fonctionnement du cerveau, 9 intelligences, remodelage de latéralité, le corps point par point." },
+  { num: "04", date: "8 & 9 janvier 2028", desc: "Points Neuro-Émotionnels, Neuro-Vasculaires, Neurolymphatiques. Protocole selon les points de sabotage." },
+  { num: "05", date: "19 & 20 février 2028", desc: "Les chakras, les corps subtils, procédure pour travailler en transfert." },
+  { num: "06", date: "18 & 19 mars 2028", desc: "8 catégories de sabotage, secrets familiaux, pouvoir personnel, thérapie florale, protocole à 15 portes d'entrée." },
+  { num: "07", date: "22 & 23 avril 2028", desc: "Peurs, habitudes et croyances. Neuro-transmetteurs, drainage lymphatique, traits inadaptés de la personnalité." },
+  { num: "08", date: "13 & 14 mai 2028", desc: "Les 8 phases de test, 7 références génétiques, récepteurs de tête et de main, création de clientèle. Protocole final." },
+];
+
+const faq = [
+  {
+    q: "Où se déroule la formation en kinésiologie à Avignon ?",
+    r: "Les 8 week-ends de la session 2027-2028 se tiennent à l'Hôtel Ibis Avignon Sud, 71 chemin de la Cristole, 84140. L'établissement dispose d'une salle de formation et d'un parking, et se trouve à proximité immédiate de l'A7."
+  },
+  {
+    q: "Quelles sont les dates de la session d'Avignon ?",
+    r: "La session 2027-2028 démarre les 11 et 12 septembre 2027 et se termine les 13 et 14 mai 2028, à raison d'un week-end par mois (hors décembre), soit 16 jours de formation en présentiel."
+  },
+  {
+    q: "Combien coûte la formation en présentiel à Avignon ?",
+    r: "La formation en présentiel est à 3 999 €, avec un échelonnement possible : 999 € à l'inscription puis 3 × 1 000 €. Elle est éligible aux financements OPCO, France Travail et à certaines aides régionales."
+  },
+  {
+    q: "Faut-il des pré-requis pour s'inscrire à Avignon ?",
+    r: "Non. La formation KPE est accessible à tous, sans diplôme ni formation préalable en santé. Les promotions réunissent des personnes en reconversion professionnelle, des thérapeutes qui élargissent leur pratique et des professionnels du bien-être."
+  },
+  {
+    q: "La formation d'Avignon est-elle certifiante ?",
+    r: "Oui. À l'issue des 8 modules et après validation, vous obtenez le certificat de praticien en Kinésiologie Psycho-Énergétique, qui vous permet de vous installer et d'exercer."
+  },
+  {
+    q: "Peut-on suivre la formation depuis le Vaucluse sans venir à Avignon ?",
+    r: "Oui. La formation KPE existe aussi intégralement en ligne, à 1 580 €, avec plus de 20 heures de vidéo et le même certificat de praticien. Le présentiel d'Avignon s'adresse à celles et ceux qui veulent la pratique supervisée sur cas réels."
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": "https://formation-kinesiologie.com/formation-kinesiologie-avignon#course",
+      "name": "Formation Kinésiologie Psycho-Énergétique en présentiel à Avignon",
+      "description": "Formation certifiante en kinésiologie psycho-énergétique (KPE) en présentiel à Avignon, Vaucluse. 8 week-ends avec Joël Prieur, du 11 septembre 2027 au 14 mai 2028. 3 999 €, éligible OPCO et France Travail.",
+      "provider": {
+        "@type": "Organization",
+        "name": "KPE - Kinésiologie Psycho-Énergétique",
+        "url": "https://formation-kinesiologie.com"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Kinésiologie Psycho-Énergétique",
+        "alternateName": "KPE",
+        "sameAs": "https://www.wikidata.org/wiki/Q140169923"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "3999",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://formation-kinesiologie.com/formation-kinesiologie-avignon"
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "name": "Session Avignon 2027-2028 — 8 week-ends",
+        "courseMode": "onsite",
+        "courseWorkload": "P16D",
+        "startDate": "2027-09-11",
+        "endDate": "2028-05-14",
+        "instructor": {
+          "@type": "Person",
+          "@id": "https://formation-kinesiologie.com/joel-prieur#person",
+          "name": "Joël Prieur",
+          "url": "https://formation-kinesiologie.com/joel-prieur",
+          "sameAs": "https://www.wikidata.org/wiki/Q140169857"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "Hôtel Ibis Avignon Sud",
+          "telephone": "+33490871100",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "71 chemin de la Cristole",
+            "addressLocality": "Avignon",
+            "postalCode": "84140",
+            "addressRegion": "Vaucluse",
+            "addressCountry": "FR"
+          }
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "3999",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://formation-kinesiologie.com/formation-kinesiologie-avignon#faq",
+      "mainEntity": faq.map(item => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": { "@type": "Answer", "text": item.r }
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Formation Kinésiologie Avignon 2027-2028 | Présentiel certifiant — KPE"
+  description="Formation en kinésiologie psycho-énergétique en présentiel à Avignon (Vaucluse) : 8 week-ends avec Joël Prieur, du 11 septembre 2027 au 14 mai 2028. Certificat de praticien, 3 999 €, éligible OPCO et France Travail. Sans pré-requis."
+  schema={schema}
+  breadcrumbs={[{name: "Formation Kinésiologie", url: "/formation-kinesiologie"}, {name: "Avignon", url: "/formation-kinesiologie-avignon"}]}
+>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-badge">Vaucluse — Provence-Alpes-Côte d'Azur</div>
+    <h1>Formation kinésiologie à <em style="color:var(--teal-700);font-style:italic;">Avignon</em> — session 2027/2028</h1>
+    <p class="page-hero-sub">La prochaine promotion en présentiel de la méthode KPE se tient à Avignon : 8 week-ends, 16 jours de pratique intensive avec Joël Prieur, du 11 septembre 2027 au 14 mai 2028. Certificat de praticien à la clé, aucun pré-requis.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;">
+      <a href="#calendrier" class="btn-primary">Voir les 8 week-ends →</a>
+      <a href="/contact" class="btn-secondary">M'inscrire à Avignon</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-label">Se former à Avignon</div>
+    <h2 class="section-title">Une formation en kinésiologie en Provence, en présentiel</h2>
+    <p style="max-width:780px;color:var(--gray-600);line-height:1.8;margin-bottom:18px;">L'offre de formation en kinésiologie reste rare dans le Sud-Est, et plus encore en format présentiel véritablement pratique. La session d'Avignon répond à cette demande : une promotion à taille humaine, deux formateurs, et une pratique supervisée sur cas réels à chaque week-end.</p>
+    <p style="max-width:780px;color:var(--gray-600);line-height:1.8;margin-bottom:18px;">La <a href="/methode-kpe">Kinésiologie Psycho-Énergétique</a> a été créée par <a href="/joel-prieur">Joël Prieur</a>, kinésithérapeute de formation et ostéopathe D.O., après plus de vingt ans de cabinet. Sa particularité tient à la synthèse : Touch For Health, Brain Gym, kinésiologie avancée et spécialisée, et thérapie des corps subtils réunis en un cursus unique de 8 modules progressifs. Plus de 2 500 étudiants ont été formés à la méthode, dont plus de 150 en présentiel.</p>
+    <p style="max-width:780px;color:var(--gray-600);line-height:1.8;">Avignon place la formation à portée de tout le Sud-Est : la ville est desservie par l'A7 et par la gare Avignon TGV, ce qui la rend accessible depuis Marseille, Montpellier, Nîmes, Aix-en-Provence, Valence ou Lyon sans nuitée supplémentaire pour beaucoup de participants. L'Hôtel Ibis Avignon Sud, qui accueille les sessions, dispose d'un parking et de chambres sur place pour celles et ceux qui viennent de plus loin.</p>
+    <p class="disclaimer" style="max-width:780px;">La kinésiologie est une pratique de bien-être : elle ne se substitue en aucun cas à la médecine. Le kinésiologue ne pose pas de diagnostic et ne prescrit pas de traitement.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray-50);" id="calendrier">
+  <div class="container">
+    <div class="section-label">Calendrier 2027-2028</div>
+    <h2 class="section-title">Les 8 week-ends à Avignon</h2>
+    <p style="font-size:14px;color:var(--gray-400);margin-bottom:30px;">📍 Hôtel Ibis Avignon Sud — 71 chemin de la Cristole, 84140 — 04 90 87 11 00</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+      {dates.map(d => (
+        <div style="background:white;border:1px solid var(--gray-100);border-radius:14px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--teal-400);opacity:0.5;line-height:1;">{d.num}</div>
+          <div>
+            <div style="font-weight:600;font-size:15px;color:var(--gray-800);">{d.date}</div>
+            <div style="font-size:13px;color:var(--gray-500);margin-top:4px;line-height:1.5;">{d.desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="/contact" class="btn-primary">Réserver ma place à Avignon →</a>
+      <p style="font-size:13px;color:var(--gray-400);margin-top:12px;">Un week-end par mois, hors décembre — 16 jours au total</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-label">Tarif &amp; financement</div>
+    <h2 class="section-title">3 999 €, échelonnables</h2>
+    <p style="max-width:780px;color:var(--gray-600);line-height:1.8;margin-bottom:18px;">La formation en présentiel à Avignon est à <strong>3 999 €</strong>, réglables en 999 € à l'inscription puis 3 × 1 000 €. Ce tarif comprend l'intégralité du contenu de la <a href="/formation-en-ligne">formation en ligne</a>, les 16 jours de présentiel, l'encadrement par deux formateurs, les entretiens téléphoniques de suivi et le certificat de praticien.</p>
+    <p style="max-width:780px;color:var(--gray-600);line-height:1.8;margin-bottom:18px;">À titre de repère, les écoles généralistes facturent entre 6 000 € et 10 000 € pour un cursus comparable — voir notre <a href="/prix-formation-kinesiologie">comparatif des prix des formations en kinésiologie</a>.</p>
+    <p style="max-width:780px;color:var(--gray-600);line-height:1.8;">La formation est éligible aux financements OPCO, France Travail et à certaines aides régionales : <a href="/financement">voir les solutions de financement</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray-50);">
+  <div class="container">
+    <div class="section-label">Questions fréquentes</div>
+    <h2 class="section-title">La formation d'Avignon en pratique</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:28px;max-width:820px;">
+      {faq.map(item => (
+        <details style="background:white;border:1px solid var(--gray-100);border-radius:12px;padding:4px 20px;">
+          <summary style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--gray-900);cursor:pointer;padding:16px 0;">{item.q}</summary>
+          <p style="padding-bottom:18px;margin:0;font-size:15px;color:var(--gray-600);line-height:1.7;">{item.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">Rejoindre la promotion d'Avignon</h2>
+    <p style="color:var(--gray-500);margin-bottom:24px;">Les inscriptions pour la session 2027-2028 sont ouvertes. Joël vous recontacte personnellement pour valider votre dossier.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+      <a href="/contact" class="btn-primary">M'inscrire à Avignon →</a>
+      <a href="/formation-presentiel" class="btn-secondary">Voir le programme détaillé</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.page-hero { padding: clamp(120px,12vw,180px) 0 clamp(60px,6vw,100px); background: linear-gradient(135deg, var(--teal-50) 0%, var(--white) 100%); }
+.page-hero h1 { font-family: var(--font-display); font-size: clamp(32px,4vw,56px); font-weight: 600; color: var(--gray-900); margin-bottom: 16px; line-height: 1.1; }
+.page-hero-badge { display: inline-block; background: var(--teal-100); color: var(--teal-700); padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+.page-hero-sub { font-size: clamp(15px,1.2vw,18px); color: var(--gray-500); max-width: 680px; line-height: 1.7; }
+.section-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-500); margin-bottom: 12px; }
+.section-title { font-family: var(--font-display); font-size: clamp(26px,3vw,40px); font-weight: 600; color: var(--gray-900); margin-bottom: 20px; line-height: 1.2; }
+.disclaimer { font-size: 13px; color: var(--gray-400); border-left: 3px solid var(--gray-200); padding-left: 14px; margin-top: 24px; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--gray-700); padding: 15px 28px; border-radius: 12px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1.5px solid var(--gray-200); transition: all 0.25s; }
+.btn-secondary:hover { border-color: var(--teal-400); color: var(--teal-700); }
+details summary::-webkit-details-marker { display: none; }
+</style>

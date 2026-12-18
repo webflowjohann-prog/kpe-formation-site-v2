@@ -156,8 +156,9 @@ const faqSchema = {
 <section class="section guide-section alt" id="villes">
   <div class="container narrow">
     <h2>Se former depuis chez vous, partout en France</h2>
-    <p>La formation en ligne s'effectue intégralement à distance, et les week-ends présentiels se déroulent à Aurillac, dans le Cantal. Retrouvez nos guides par ville :</p>
+    <p>La formation en ligne s'effectue intégralement à distance. Côté présentiel, la session en cours se déroule à Aurillac, dans le Cantal, et la <a href="/formation-kinesiologie-avignon">prochaine promotion 2027-2028 se tient à Avignon</a>, dans le Vaucluse. Retrouvez nos guides par ville :</p>
     <div class="villes-grid">
+      <a href="/formation-kinesiologie-avignon" class="ville-link" style="border-color:var(--teal-300);color:var(--teal-700) !important;font-weight:600;">Formation kinésiologie Avignon</a>
       {villes.map(v => (
         <a href={`/formation-kinesiologie/${v.slug}/`} class="ville-link">Formation kinésiologie {v.nom}</a>
       ))}
